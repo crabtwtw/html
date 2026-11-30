@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>合約交易風險控管｜新手看得懂的生存指南</title>
+<meta name="description" content="合約交易風險控管新手必讀：認識 1.5 倍部位上限、2% 單筆止損、1：1.5 盈虧比。學會控制風險、保護本金，才能在合約市場長期生存。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="合約交易風險控管｜新手必讀">
+<meta property="og:description" content="📊 1.5 倍部位限制　🛡️ 2% 單筆止損　🎯 1：1.5 盈虧比。先控制風險，再追求獲利；保護本金，才能在市場長期生存。">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="合約交易風險控管｜新手必讀">
+<meta name="twitter:description" content="1.5 倍部位限制、2% 單筆止損、1：1.5 盈虧比。學會控制風險，保護本金，建立長期交易觀念。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2238'/%3E%3Cpath d='M12 45 25 32l9 7 18-22' fill='none' stroke='%235de1e6' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M39 17h13v13' fill='none' stroke='%236ce5a3' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<style>
+:root{--bg:#08111f;--panel:#111e31;--panel2:#16263d;--ink:#edf4ff;--muted:#a9bad1;--cyan:#5de1e6;--green:#6ce5a3;--orange:#ffbd69;--red:#ff7185;--line:#2b405d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#19395a 0,transparent 38%),radial-gradient(ellipse at 90% 18%,#19364a 0,transparent 30%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.7}
+.wrap{max-width:1080px;margin:auto;padding:24px 18px 70px}
+.hero{padding:48px 24px 34px;text-align:center}
+.kicker{display:inline-block;color:var(--cyan);border:1px solid #39717e;background:#10303b;padding:5px 13px;border-radius:99px;font-size:13px;letter-spacing:1px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.2;margin:18px auto 14px;max-width:850px}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0 auto}
+.hero strong{color:#fff}
+section{margin:28px 0}
+.section-title{font-size:25px;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(145deg,#172942,#0e1a2c);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 16px 34px #0005;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:3px;background:var(--accent,var(--cyan))}
+.num{font-size:12px;letter-spacing:1.4px;color:var(--accent,var(--cyan));font-weight:800}
+.card h3{font-size:20px;margin:6px 0}
+.card p{color:var(--muted);margin:7px 0}
+.visual{height:178px;display:flex;align-items:center;justify-content:center;perspective:700px;margin:12px 0}
+.stack{position:relative;width:150px;height:115px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-32deg)}
+.layer{position:absolute;width:150px;height:115px;border:1px solid #8eeef0;border-radius:12px;background:linear-gradient(135deg,#1c9aa7aa,#17516b);box-shadow:0 8px 0 #0b5260,0 16px 0 #083d4c,0 24px 25px #0008;transform:translateZ(0)}
+.layer.l2{transform:translateZ(23px);background:linear-gradient(135deg,#45c8caaa,#17687c)}
+.layer.l3{transform:translateZ(46px);background:linear-gradient(135deg,#a0f0e0aa,#287d88)}
+.stack-label{position:absolute;transform:rotateZ(32deg) rotateX(-58deg);font-weight:900;color:white;text-shadow:0 2px 4px #000;top:42px;left:23px;font-size:16px}
+.riskcube{width:130px;height:110px;position:relative;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(32deg)}
+.face{position:absolute;width:90px;height:90px;display:grid;place-items:center;font-weight:900;font-size:18px;border:1px solid #ffc1a0;background:#e45d6d;box-shadow:inset 0 0 25px #fff2}
+.front{transform:translateZ(45px)}.side{transform:rotateY(90deg) translateZ(45px);background:#b83d58}.top{transform:rotateX(90deg) translateZ(45px);background:#ff9c7b}
+.target{position:relative;width:190px;height:120px;display:flex;align-items:center;justify-content:center;gap:12px}
+.target .bar{width:42px;border-radius:8px;background:linear-gradient(#5de1e6,#167d99);box-shadow:8px 8px 15px #0006;transform:skewY(-12deg)}
+.target .bar:nth-child(1){height:45px;opacity:.7}.target .bar:nth-child(2){height:70px}.target .bar:nth-child(3){height:105px;background:linear-gradient(#6ce5a3,#168c69)}
+.target .arrow{font-size:36px;color:var(--green);text-shadow:0 5px 10px #000}
+.metric{font-size:28px;font-weight:900;color:var(--accent,var(--cyan));margin:8px 0}
+.note{border-left:3px solid var(--orange);background:#2b261d;padding:13px 16px;border-radius:8px;color:#f4dfc3;margin:14px 0}
+.example{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.stat{background:#0b1728;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat small{display:block;color:var(--muted)}.stat b{font-size:21px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch}
+.step{background:linear-gradient(150deg,#1a304b,#101c2e);border:1px solid var(--line);border-radius:14px;padding:15px;text-align:center}
+.step b{display:block;color:var(--cyan);font-size:16px}.step span{font-size:13px;color:var(--muted)}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+details{background:#101d30;border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+summary{cursor:pointer;font-weight:750}details p{color:var(--muted);margin:10px 0 0}
+.calculator{background:linear-gradient(145deg,#142a42,#0c1829);border:1px solid #34516e;border-radius:20px;padding:22px}
+.inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:5px}
+input{width:100%;background:#081321;color:white;border:1px solid #3a5574;border-radius:10px;padding:12px;font-size:17px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.result{background:#091626;border-radius:12px;padding:13px}.result span{display:block;color:var(--muted);font-size:12px}.result b{font-size:21px;color:var(--green)}
+.footer{text-align:center;padding:26px 10px;color:var(--muted);border-top:1px solid var(--line);margin-top:35px}
+.bigquote{font-size:clamp(22px,4vw,34px);font-weight:900;text-align:center;line-height:1.45;padding:28px 16px;color:#fff}
+.bigquote em{font-style:normal;color:var(--green)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.example{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.qa{grid-template-columns:1fr}.inputs,.results{grid-template-columns:1fr}.hero{padding-top:30px}.visual{height:150px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+ <span class="kicker">🛡️ 給合約交易新手的第一堂風險課</span>
+ <h1>交易不是比誰賺得快，<br><span style="color:var(--cyan)">而是比誰活得久。</span></h1>
+ <p>市場不會因為你很努力就讓你獲利。真正能長期留在市場的人，靠的是<strong>控制部位、限制虧損、讓獲利大於風險</strong>。</p>
+</header>
+
+<section>
+ <h2 class="section-title">先搞懂三條保命規則</h2>
+ <p class="lead">把它想成開車：限制車速、繫安全帶、保留煞車距離。不是為了跑得慢，而是避免一次意外就出局。</p>
+ <div class="grid">
+  <article class="card" style="--accent:var(--cyan)">
+   <div class="num">RULE 01 · 控制部位</div><h3>交易部位 ≤ 總保證金 1.5 倍</h3>
+   <div class="visual"><div class="stack"><div class="layer"></div><div class="layer l2"></div><div class="layer l3"></div><div class="stack-label">部位上限</div></div></div>
+   <div class="metric">10,000 → 15,000</div>
+   <p>帳戶總保證金 10,000 USDT，所有持倉的名目價值上限設定為 15,000 USDT。</p>
+   <p><b>為什麼？</b> 不讓倉位越堆越大，降低行情反向時的衝擊。</p>
+  </article>
+  <article class="card" style="--accent:var(--red)">
+   <div class="num">RULE 02 · 限制虧損</div><h3>單筆最大風險 ≤ 總保證金 2%</h3>
+   <div class="visual"><div class="riskcube"><div class="face front">風險</div><div class="face side">止損</div><div class="face top">2%</div></div></div>
+   <div class="metric" style="color:var(--red)">10,000 → 200</div>
+   <p>帳戶總保證金 10,000 USDT，單筆交易預先規劃的最大虧損不超過 200 USDT。</p>
+   <p><b>為什麼？</b> 一次看錯，不應該讓整個帳戶受到重傷。</p>
+  </article>
+  <article class="card" style="--accent:var(--green)">
+   <div class="num">RULE 03 · 要有合理報酬</div><h3>預期盈虧比至少 1：1.5</h3>
+   <div class="visual"><div class="target"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="arrow">↗</div></div></div>
+   <div class="metric" style="color:var(--green)">虧 100 / 賺 150</div>
+   <p>每承擔 100 USDT 風險，預期獲利至少 150 USDT。</p>
+   <p><b>為什麼？</b> 不必每次都猜對，也有機會靠長期正期望值累積成果。</p>
+  </article>
+ </div>
+</section>
+
+<section>
+ <h2 class="section-title">用一個帳戶例子看懂</h2>
+ <p class="lead">假設帳戶總保證金是 10,000 USDT，並且每筆交易都遵守以上規則：</p>
+ <div class="example">
+  <div class="stat"><small>總保證金</small><b>10,000</b><small>USDT</small></div>
+  <div class="stat"><small>部位價值上限</small><b>15,000</b><small>USDT</small></div>
+  <div class="stat"><small>單筆風險上限</small><b style="color:var(--red)">200</b><small>USDT</small></div>
+  <div class="stat"><small>最低預期獲利</small><b style="color:var(--green)">300</b><small>USDT</small></div>
+ </div>
+ <div class="note"><b>重要：</b>「部位價值 15,000」不是「最多只能虧 15,000」，也不是「保證最多只虧 200」。200 USDT 是事前規劃的止損風險；極端行情、跳空、滑價、流動性不足或平台故障，都可能讓實際虧損超過預期。</div>
+</section>
+
+<section>
+ <h2 class="section-title">為什麼 1：1.5 的盈虧比很重要？</h2>
+ <p class="lead">假設每次風險 100，獲利目標 150，做 10 次交易：</p>
+ <div class="grid">
+  <div class="card"><div class="num">情況 A · 勝率 40%</div><h3>4 勝、6 敗</h3><div class="metric" style="color:var(--orange)">+600 − 600 = 0</div><p>還沒扣手續費、資金費率和滑價，實際可能是虧損。</p></div>
+  <div class="card"><div class="num">情況 B · 勝率 50%</div><h3>5 勝、5 敗</h3><div class="metric" style="color:var(--green)">+750 − 500 = +250</div><p>在成本前，結果是正報酬。</p></div>
+  <div class="card"><div class="num">情況 C · 勝率 30%</div><h3>3 勝、7 敗</h3><div class="metric" style="color:var(--red)">+450 − 700 = −250</div><p>盈虧比好，不代表亂進場也會賺錢；策略仍要有足夠勝率。</p></div>
+ </div>
+ <p class="lead">在 1：1.5 的盈虧比下，未計交易成本的損益兩平勝率約為 40%。扣除成本後，實際需要更高。</p>
+</section>
+
+<section>
+ <h2 class="section-title">下單前，照這四步驟檢查</h2>
+ <div class="flow">
+  <div class="step"><b>① 算部位</b><span>所有持倉名目價值<br>不得超過上限</span></div>
+  <div class="step"><b>② 設止損</b><span>先算止損打到時<br>會虧多少</span></div>
+  <div class="step"><b>③ 算盈虧比</b><span>目標獲利至少是<br>風險的 1.5 倍</span></div>
+  <div class="step"><b>④ 再決定進場</b><span>任何一項不合格<br>就放棄這筆交易</span></div>
+ </div>
+</section>
+
+<section>
+ <h2 class="section-title">新手常見問與答</h2>
+ <div class="qa">
+  <details open><summary>Q1：保證金、槓桿、交易部位有什麼不同？</summary><p>保證金是你拿來支撐合約倉位的資金；槓桿是放大倉位的比例；交易部位（名目價值）是你實際承受價格漲跌的合約價值。不要把三者混為一談。</p></details>
+  <details><summary>Q2：1.5 倍是指槓桿只能開 1.5 倍嗎？</summary><p>不是。這條規則限制的是「總交易部位名目價值 ÷ 帳戶總保證金 ≤ 1.5」。交易所介面顯示的槓桿倍數，和你實際使用的帳戶風險不是同一件事。</p></details>
+  <details><summary>Q3：有設止損，就一定只會虧 2% 嗎？</summary><p>不一定。止損單可能因急速行情、跳空、滑價、流動性不足或系統問題而以較差價格成交。2% 是風險預算，不是絕對保證。</p></details>
+  <details><summary>Q4：如果止損距離很遠，還是可以下大單嗎？</summary><p>不可以只看部位上限。止損距離越遠，同樣部位可能虧越多。應依止損距離反推部位大小，並同時符合 1.5 倍部位上限與 2% 風險上限。</p></details>
+  <details><summary>Q5：連續虧損怎麼辦？</summary><p>停下來檢查策略、執行和市場環境。不要急著翻本、加倍下注或取消止損。若每筆都剛好虧 2%，連續 5 筆後也不是只剩 90% 的簡單結果，而是依剩餘資金計算會有複利式下降。</p></details>
+  <details><summary>Q6：可以加碼攤平嗎？</summary><p>新手不應臨時加碼攤平。任何加碼都會增加總部位與總風險，必須重新計算所有倉位的合計止損風險，不能把每次加碼當成獨立的小單。</p></details>
+  <details><summary>Q7：每筆都符合規則，就一定能賺錢嗎？</summary><p>不保證。風險控管不能讓錯誤策略變成好策略，但能避免單次失誤造成致命傷。仍需要有經過回測、考慮成本且持續監控的交易策略。</p></details>
+  <details><summary>Q8：逐倉和全倉會影響風險嗎？</summary><p>會。全倉可能讓帳戶其他可用資金也承受持倉風險；逐倉則把該倉位的保證金隔離，但仍有強平與執行風險。要確認交易所的保證金模式和止損設定。</p></details>
+ </div>
+</section>
+
+<section class="calculator">
+ <h2 class="section-title">小小風險計算器</h2>
+ <p class="lead">輸入自己的帳戶數字，快速算出這套規則的參考上限。</p>
+ <div class="inputs">
+  <div><label for="margin">帳戶總保證金（USDT）</label><input id="margin" type="number" min="0" value="10000"></div>
+  <div><label for="risk">單筆風險比例（%）</label><input id="risk" type="number" min="0" max="2" step="0.1" value="2"></div>
+  <div><label for="rr">盈虧比（至少 1.5）</label><input id="rr" type="number" min="1.5" step="0.1" value="1.5"></div>
+ </div>
+ <div class="results">
+  <div class="result"><span>名目部位上限（1.5 倍）</span><b id="position">15,000</b></div>
+  <div class="result"><span>單筆風險預算</span><b id="loss">200</b></div>
+  <div class="result"><span>最低目標獲利</span><b id="profit">300</b></div>
+ </div>
+ <p id="warning" class="note">這是風險預算示範，不是下單建議。實際部位仍須依止損距離、合約規格、手續費和滑價計算。</p>
+</section>
+
+<div class="bigquote">真正厲害的交易者，<br>不是每一場都贏，<br>而是<strong><em>輸得起、守得住、留得在市場。</em></strong></div>
+<footer class="footer">
+ <b>永續交易的第一原則：先活下來，才有下一次機會。</b><br>
+ 本教材為風險教育示例，不構成投資建議。合約交易可能導致本金全部損失。
+</footer>
+</div>
+<script>
+const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:2}):'—';
+function calc(){
+ const m=Math.max(0,Number(document.getElementById('margin').value)||0);
+ const r=Math.min(2,Math.max(0,Number(document.getElementById('risk').value)||0));
+ const rr=Math.max(1.5,Number(document.getElementById('rr').value)||1.5);
+ document.getElementById('position').textContent=fmt(m*1.5);
+ document.getElementById('loss').textContent=fmt(m*r/100);
+ document.getElementById('profit').textContent=fmt(m*r/100*rr);
+}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calc));calc();
+</script>
+</body></html>
