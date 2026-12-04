@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>每單押多少</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, for beginners: calm and exact
+   IDEA a precision gauge: one long scale of "position ÷ capital", pointer shows how deep the worst stretch goes
+   PICTURE the 0.5x to 3x scale with safe / limit / danger zones and a fill of capital lost
+   COLOUR aluminium ground, black ink, green safe, amber limit, red danger
+   TYPE Geist + system CJK
+   LAYOUT title and controls on top, the long scale full width, result figures in a row under it; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f7f7f8,#1d1f22);--ink:light-dark(#111214,#eceef0);--mute:light-dark(#55585e,#a2a6ad);--line:light-dark(#c9cbcf,#34373c);--ok:light-dark(#2f7d4f,#4fbf7d);--mid:light-dark(#b07800,#e0a92e);--bad:light-dark(#c8352b,#ff6b5e);--ptr:light-dark(#111214,#ffffff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;color:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;margin:22px 0 8px}
+.ctl label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+input[type=number]{font:inherit;font-size:18px;width:9em;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+.read{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:18px 0 4px}
+.big{font-size:clamp(34px,6vw,60px);font-weight:700;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.verdict{font-size:18px;font-weight:700}
+.gauge{position:relative;margin:26px 0 8px;padding-top:30px}
+.zones{display:flex;height:54px;border-radius:10px;overflow:hidden}
+.zones div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;text-align:center;padding:0 4px}
+.ptr{position:absolute;top:0;width:0;height:96px;border-left:3px solid var(--ptr);transition:left .15s}
+.ptr span{position:absolute;top:-2px;left:6px;font-weight:700;white-space:nowrap;font-size:15px}
+.ticks{position:relative;height:46px;margin-top:6px;font-size:13px;color:var(--mute)}
+.ticks div{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap;line-height:1.3}
+.ticks b{color:var(--ink);font-size:14px}
+input[type=range]{width:100%;margin:6px 0 0;accent-color:var(--ink);height:32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:10px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card small{display:block;color:var(--mute);font-size:14px}
+.card strong{display:block;font-size:24px;white-space:nowrap;letter-spacing:-.01em}
+.card em{font-style:normal;font-size:14px;color:var(--mute)}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 18px;font-size:18px}
+.blk{background:var(--panel);border:2px solid var(--ink);border-radius:10px;padding:10px 16px;text-align:center;line-height:1.25}
+.blk b{display:block;font-size:26px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px;align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:14px;color:var(--mute);font-weight:500}
+.rows{display:grid;gap:12px;margin-top:8px}
+.row{display:grid;grid-template-columns:4.2em minmax(0,1fr) 6.2em;gap:10px;align-items:center}
+.row .lab{font-weight:700;white-space:nowrap}
+.bar{height:26px;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:6px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.bar .half{position:absolute;top:-4px;bottom:-4px;left:50%;border-left:2px dashed var(--ink)}
+.row .val{font-weight:700;white-space:nowrap;text-align:right}
+.sub{font-size:14px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}.zones div{font-size:13px}.ticks .alt{display:none}.row{grid-template-columns:3.4em minmax(0,1fr) 5.4em}}
+@media(prefers-reduced-motion:reduce){.ptr{transition:none}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <h1>每單押多少：部位大約等於本金，最多 1.5 倍</h1>
+  <p class="lead">輸入本金、拖動倍數，看最慘的時候會虧掉本金的多少。數字來自線上設定最近 60 天的回測。</p>
+
+  <div class="ctl">
+    <div><label for="cap">本金（U）</label><input id="cap" type="number" min="50" step="50" value="1000" inputmode="decimal"></div>
+    <div><label>常見本金</label><div class="chips" id="capChips"></div></div>
+    <div><label>槓桿</label><div class="chips" id="levChips"></div></div>
+  </div>
+
+  <div class="read">
+    <span class="big" id="rDd">−344U</span>
+    <span class="verdict" id="rVerdict">最慘那一段大約虧掉本金 34%</span>
+  </div>
+  <p class="sub" id="rBack">之後要賺 +52% 才回得到原本的本金</p>
+
+  <div class="gauge" id="gauge">
+    <div class="ptr" id="ptr"><span id="ptrTxt">1.0 倍</span></div>
+    <div class="zones" id="zones"></div>
+    <div class="ticks" id="ticks"></div>
+  </div>
+  <label for="mult" class="sub">部位是本金的幾倍(拖這條)</label>
+  <input id="mult" type="range" min="0.5" max="3" step="0.1" value="1">
+
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<hr>
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>先懂「部位」：賺賠跟著它走</h2>
+    <p>部位就是這筆單實際在市場上做多大。保證金只是押進去的錢，槓桿把它放大。</p>
+    <div class="eq">
+      <div class="blk">保證金<b>50U</b></div><span>×</span>
+      <div class="blk">槓桿<b>20 倍</b></div><span>=</span>
+      <div class="blk" style="border-color:var(--ok)">部位<b>1,000U</b></div>
+    </div>
+    <p>每次打到止損，大約虧掉<b>部位的 1.64%</b>（止損 1.5% 加手續費）。所以 50U×20 倍和 25U×40 倍部位都是 1,000U，賺賠一模一樣。</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>押法</th><th>部位</th><th>每次止損大約虧</th></tr></thead>
+    <tbody id="eqTable"></tbody>
+  </table></div>
+</div></section>
+
+<hr>
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>為什麼最多 1.5 倍：虧掉一半，要賺一倍才回本</h2>
+    <p>這套策略長期是賺的，但一定會碰到連虧的一段。60 天回測裡，<b>每 1,000U 部位，最慘那一段一共虧了 344U</b>。部位越大，這一段就越深。</p>
+    <p>虧掉的越多，回本越難：虧 34% 要賺 52% 才回本；虧 52% 要賺 108%；虧 69% 要賺 223%。到 1.5 倍時，最慘那段已經碰到「虧一半」這條線，再大就是在賭運氣。</p>
+    <p>真實例子：本金 500U 押 75U×40 倍（部位 3,000U，等於 6 倍），回測 60 天一開始就碰到連虧，跌到熔斷，最後 <b>−39%</b>；同一個押法換成最近 30 天開始跑，卻是 +677%。差別只在什麼時候開始。押太大，結果靠運氣。</p>
+  </div>
+  <div>
+    <p class="sub">最慘那一段虧掉本金的 %（虛線 = 虧一半）</p>
+    <div class="rows" id="whyRows"></div>
+  </div>
+</div></section>
+
+<hr>
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>20 倍還是 40 倍：先看保證金夠不夠</h2>
+    <p>部位一樣，賺賠就一樣。差別是要押多少保證金。系統最多同時開 10 筆，<b>每筆金額 × 10 不要超過本金</b>，不然保證金不夠會漏單。</p>
+    <p>保證金夠就用 <b>20 倍</b>（離爆倉比較遠、比較安全）；不夠才用 40 倍，把每筆金額放小。</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>本金</th><th>部位（1～1.5 倍）</th><th>20 倍每筆</th><th>40 倍每筆</th></tr></thead>
+    <tbody id="quick"></tbody>
+  </table></div>
+</div>
+<div class="wrap"><p class="note">數字來源：tools/tv_size_bt.py，線上現在的設定，2026-10-05 到 12-04 約 60 天回測（逐倉、同時最多 10 筆、手續費和滑價都算）。回測只測到部位 3,000U，更大的照同樣比例推算。過去的結果不保證以後一樣，以後可能碰到更慘的一段。</p></div>
+</section>
+
+<script>
+{
+  const K = {stop: 0.0164, day: 0.165, d1204: 0.095, dd: 0.344};
+  const MIN = 0.5, MAX = 3;
+  const caps = [500, 1000, 2000, 5000];
+  const levs = [20, 40];
+  const st = {cap: 1000, lev: 20, mult: 1};
+  const $ = id => document.getElementById(id);
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+  const zone = m => m <= 1.0001 ? ['ok', '建議'] : m <= 1.5001 ? ['mid', '上限'] : ['bad', '危險'];
+  const col = z => `var(--${z})`;
+  const back = f => f >= 1 ? null : f / (1 - f) * 100;
+  const pos = m => (m - MIN) / (MAX - MIN) * 100;
+
+  $('zones').innerHTML = [[MIN, 1, 'ok', '建議 0.5～1 倍'], [1, 1.5, 'mid', '上限 1.5'], [1.5, MAX, 'bad', '危險:超過 1.5 倍']]
+    .map(([a, b, z, t]) => `<div style="width:${(b - a) / (MAX - MIN) * 100}%;background:${col(z)}">${t}</div>`).join('');
+  $('ticks').innerHTML = [0.5, 1, 1.5, 2, 2.5, 3].map((m, i) =>
+    `<div class="${i % 2 ? 'alt' : ''}" style="left:${pos(m)}%"><b>${m} 倍</b><br>虧 ${Math.round(m * K.dd * 100)}%</div>`).join('');
+  $('ticks').firstElementChild.style.transform = 'none';
+  $('ticks').lastElementChild.style.transform = 'translateX(-100%)';
+
+  $('capChips').innerHTML = caps.map(c => `<button type="button" data-cap="${c}">${fmt(c)}</button>`).join('');
+  $('levChips').innerHTML = levs.map(l => `<button type="button" data-lev="${l}">${l} 倍</button>`).join('');
+  $('eqTable').innerHTML = [[25, 20], [50, 20], [25, 40], [75, 20], [75, 40]].map(([m, l]) =>
+    `<tr><td>${m}U × ${l} 倍</td><td>${fmt(m * l)}U</td><td>−${fmt(m * l * K.stop)}U</td></tr>`).join('');
+  $('whyRows').innerHTML = [1, 1.5, 2, 3].map(m => {
+    const f = m * K.dd, z = zone(m)[0], b = back(f);
+    return `<div class="row"><span class="lab">${m} 倍</span><div class="bar"><i style="width:${Math.min(100, f * 100)}%;background:${col(z)}"></i><span class="half"></span></div>` +
+      `<span class="val">${Math.round(f * 100)}%<br><span class="sub">${b === null ? '歸零' : '回本 +' + Math.round(b) + '%'}</span></span></div>`;
+  }).join('');
+  $('quick').innerHTML = caps.map(c => `<tr><td>${fmt(c)}U</td><td>${fmt(c)}～${fmt(c * 1.5)}U</td><td>${fmt(c / 20)}～${fmt(c * 1.5 / 20)}U</td><td>${fmt(c / 40)}～${fmt(c * 1.5 / 40)}U</td></tr>`).join('');
+
+  function draw() {
+    const {cap, lev, mult} = st;
+    const p = cap * mult, f = mult * K.dd, b = back(f), [z, zt] = zone(mult);
+    const each = p / lev, need = each * 10;
+    $('rDd').textContent = `−${fmt(p * K.dd)}U`;
+    $('rDd').style.color = col(z);
+    $('rVerdict').textContent = `最慘那一段大約虧掉本金 ${Math.round(f * 100)}%(${zt})`;
+    $('rBack').textContent = b === null ? '整個本金虧光,回不來了' : `之後要賺 +${Math.round(b)}% 才回得到原本的本金`;
+    $('ptr').style.left = `${pos(mult)}%`;
+    $('ptrTxt').textContent = `${mult.toFixed(1)} 倍`;
+    $('ptrTxt').style.left = mult > 2.4 ? 'auto' : '6px';
+    $('ptrTxt').style.right = mult > 2.4 ? '6px' : 'auto';
+    const cards = [
+      ['部位', `${fmt(p)}U`, `本金 ${fmt(cap)}U × ${mult.toFixed(1)}`],
+      [`每筆金額(${lev} 倍)`, `${(Math.round(each * 10) / 10).toLocaleString('en-US')}U`, `部位 ÷ ${lev}`],
+      ['每次止損', `−${fmt(p * K.stop)}U`, `部位 × 1.64%`],
+      ['最慘一天', `−${fmt(p * K.day)}U`, `本金的 ${Math.round(mult * K.day * 100)}%`],
+      ['像 12/04 一起被打', `−${fmt(p * K.d1204)}U`, `本金的 ${(mult * K.d1204 * 100).toFixed(1)}%`],
+      ['保證金夠不夠', need <= cap ? '✅ 夠' : '❌ 不夠', `10 筆要 ${fmt(need)}U` + (need <= cap ? '' : ',改 40 倍或押小')]
+    ];
+    $('cards').innerHTML = cards.map(([a, v, s]) => `<div class="card"><small>${a}</small><strong>${v}</strong><em>${s}</em></div>`).join('');
+    document.querySelectorAll('[data-cap]').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.cap === cap)));
+    document.querySelectorAll('[data-lev]').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.lev === lev)));
+  }
+
+  $('cap').addEventListener('input', e => { const v = parseFloat(e.target.value); if (v > 0) { st.cap = v; draw(); } });
+  $('mult').addEventListener('input', e => { st.mult = parseFloat(e.target.value); draw(); });
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-cap]'), l = e.target.closest('[data-lev]');
+    if (c) { st.cap = +c.dataset.cap; $('cap').value = st.cap; draw(); }
+    if (l) { st.lev = +l.dataset.lev; draw(); }
+  });
+  draw();
+}
+</script>
+
+</body>
+</html>
